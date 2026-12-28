@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tratar al sistema como un producto · Flame, Santander</title>
+<meta name="description" content="Cómo Flame pasó de librería global a producto local, con roadmap, métricas y un equipo dedicado que lo cuida.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tratar al sistema como un producto · Flame, Santander">
+<meta property="og:description" content="Cómo Flame pasó de librería global a producto local, con roadmap, métricas y un equipo dedicado que lo cuida.">
+<meta property="og:image" content="https://DOMINIO/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem('lm-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.style.background=t==='dark'?'#0E0E0D':'#F7F7F5'}catch(e){}</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+[data-theme]{--bg:#F7F7F5;--surface:#ffffff;--soft:#EEEEEA;--ink:#111111;--muted:#5C5C58;--body:#3A3A37;--line:#E2E2DE;--line2:#D4D4CF;--inverse:#111111;--tint1:#E4E4FB;--tint2:#DDEEE6;--tint3:#F6E3D8;--nav:rgba(247,247,245,.88);background:var(--bg);color:var(--ink)}
+[data-theme="dark"]{--bg:#0E0E0D;--surface:#181816;--soft:#232321;--ink:#F2F2EE;--muted:#A3A39D;--body:#C9C9C4;--line:#2A2A27;--line2:#3A3A37;--inverse:#1A1A18;--tint1:#1F1F45;--tint2:#142A22;--tint3:#33221A;--nav:rgba(14,14,13,.85)}
+body:has([data-theme="dark"]){background:#0E0E0D}
+body{margin:0;background:#F7F7F5}
+a{color: var(--ink)}a:hover{color:#3434D9}
+html{scroll-behavior:smooth}
+.lnk{text-decoration:none;background-image:linear-gradient(currentColor,currentColor);background-size:0% 1px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .3s ease}
+.lnk:hover{background-size:100% 1px}
+.toc a{text-decoration:none;transition:color .2s,padding-left .2s}
+.toc a:hover{padding-left:6px}
+.card{transition:transform .3s ease,box-shadow .3s ease;text-decoration:none}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(17,17,17,.08)}
+.card .arw{display:inline-block;transition:transform .25s}
+.card:hover .arw{transform:translateX(6px)}
+.fig{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.fig:hover{transform:scale(1.01)}
+.btn{transition:transform .2s ease;cursor:pointer}
+.btn:hover{transform:translateY(-2px)}
+.theme-btn{transition:transform .3s ease;cursor:pointer}
+.theme-btn:hover{transform:rotate(20deg)}
+[data-theme="dark"]{color-scheme:dark}
+[data-theme="dark"] a{color:#F2F2EE}
+@media (prefers-reduced-motion: reduce){*{transition:none !important;scroll-behavior:auto !important}}
+@media (max-width: 899px){
+.idx{grid-template-columns:minmax(0,1fr) 44px !important;gap:10px 16px !important}
+.idx .desc{grid-column:1;grid-row:2}
+.idx .circ{width:44px !important;height:44px !important;grid-column:2;grid-row:1}
+.pr{grid-template-columns:minmax(0,1fr) !important;gap:12px !important;padding:32px 0 !important}
+#track{flex-direction:column !important;transform:none !important;padding:0 20px !important;gap:20px !important}
+#track > .work{flex:none !important;width:100% !important}
+#track > div:first-child{flex:none !important;padding-left:0 !important;padding-bottom:12px}
+#track > div[aria-hidden]{display:none}
+.ghost{display:none}
+.toc{position:static !important}
+.case-sec{min-height:0 !important;padding:56px 0 !important}
+.case{gap:28px !important}
+.stat-cell{border-right:none !important;border-bottom:1px solid var(--line)}
+}
+/* Aparición al hacer scroll: desenfoque + subida con frenado suave (ref. xhulia.com y ngulak.com) */
+[data-rv]:not([data-in]){opacity:0}
+[data-rv][data-in]{animation:lm-rv 1s cubic-bezier(.16,1,.3,1) var(--rvd,0ms) backwards}
+[data-rv="img"][data-in]{animation-name:lm-rv-img;animation-duration:1.5s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
+[data-rv="card"][data-in]{animation-name:lm-rv-card;animation-duration:1.1s}
+@keyframes lm-rv{from{opacity:0;transform:translateY(36px);filter:blur(12px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes lm-rv-img{from{opacity:0;transform:translateY(50px);clip-path:inset(10% 6% 10% 6% round 24px)}to{opacity:1;transform:none;clip-path:inset(0 0 0 0 round 0)}}
+@keyframes lm-rv-card{from{opacity:0;transform:perspective(1200px) translateY(60px) rotateX(10deg);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
+@media (prefers-reduced-motion: reduce){[data-rv]{opacity:1 !important;animation:none !important}}
+section[id]{display:flow-root}
+.spot{float:right;width:min(40%, 340px);margin:6px 0 24px 40px}
+.spot-frame{aspect-ratio:1 / 1;border-radius:24px;background:#ffffff;border:1px solid var(--line);overflow:hidden;display:flex;align-items:center;justify-content:center;padding:18px;box-sizing:border-box}
+.spot-frame img{width:100%;height:100%;object-fit:contain;display:block}
+.spot figcaption{margin-top:10px;font-size:14px;color:var(--muted);line-height:1.5}
+.plx{will-change:transform;transition:transform .2s linear}
+@media (max-width: 899px){.spot{float:none;width:100%;max-width:380px;margin:24px 0 8px}}
+.sc-phone img,.sc-phone video{will-change:transform}
+@media (max-width: 899px){.sc-phone img,.sc-phone video{height:auto !important;width:min(78vw, 340px) !important}}
+.img-free{will-change:transform}
+img{transition:opacity .6s ease}
+img.ld{opacity:0}
+.ldw{background-color:var(--soft) !important}
+video.lv{display:block;background:transparent}
+</style>
+
+<style>html,body{margin:0}</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+
+<article data-theme="{{theme}}" style="font-family: 'Geist', system-ui, sans-serif; color: var(--ink); background: var(--bg); width: 100%">
+
+  <div aria-hidden="true" style="position: sticky; top: 0; z-index: 20; height: 3px; background: var(--line)"><div style="{{barStyle}}"></div></div>
+
+  <header style="border-bottom: 1px solid var(--line)">
+    <nav aria-label="Principal" style="max-width: 1200px; margin: 0 auto; padding: 18px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap">
+      <a href="index.html#trabajo" class="lnk" style="font-size: 15px">← Todas las experiencias</a>
+      <span style="display: flex; align-items: center; gap: 16px">
+        <span style="font-weight: 600; font-size: 16px">Leandro Marcos <span style="color: var(--muted); font-weight: 400">· Tato</span></span>
+        
+        <button class="theme-btn" onClick="{{toggleTheme}}" aria-label="{{themeLabel}}" title="{{themeLabel}}" style="width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line2); background: transparent; color: var(--ink); display: flex; align-items: center; justify-content: center; padding: 0">
+          <sc-if value="{{isDark}}" hint-placeholder-val="{{false}}"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></sc-if>
+          <sc-if value="{{isLight}}" hint-placeholder-val="{{true}}"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg></sc-if>
+        </button>
+      </span>
+    </nav>
+  </header>
+
+  <!-- ENCABEZADO -->
+  <section style="max-width: 1200px; margin: 0 auto; padding: 88px 24px 48px">
+    <div style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 12px; color: var(--muted); letter-spacing: .08em; text-transform: uppercase">{{label}}</div>
+    <h1 style="margin: 18px 0 0; font-size: clamp(44px, 6.5vw, 84px); line-height: 1.02; letter-spacing: -0.035em; font-weight: 500; max-width: 1000px">{{title}} <span style="color: {{accent}}">{{titleAccent}}</span></h1>
+    <p style="margin: 24px 0 0; font-size: 21px; line-height: 1.5; color: var(--muted); max-width: 780px">{{subtitle}}</p>
+  </section>
+
+  <section class="showcase" aria-label="Flame en uso" style="max-width: 1200px; margin: 0 auto; padding: 24px 24px 96px">
+    <figure class="sc-phone" style="margin: 0; display: flex; flex-direction: column; align-items: center">
+      <video class="lv" src="assets/c00a6bbaba20e6708ada00ba90d2cc57.mp4" poster="assets/cc351f1394664aeb9c2da8085855e7e8.webp" muted loop playsinline preload="metadata" width="600" height="1352" role="img" aria-label="{{heroCap}}" style="height: 658px; width: 298px; max-width: 100%; object-fit: cover; display: block; border-radius: 36px; box-shadow: 0 40px 90px rgba(17,17,17,.18), 0 0 0 1px var(--line)"></video>
+      <figcaption style="margin-top: 18px; font-size: 14px; color: var(--muted); text-align: center; max-width: 420px">{{heroCap}}</figcaption>
+    </figure>
+    <div class="sc-stats" style="margin-top: 72px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 16px">
+      <sc-for list="{{stats}}" as="st" hint-placeholder-count="4">
+        <div class="card" style="background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 28px"><div style="font-size: 52px; font-weight: 500; letter-spacing: -0.035em; line-height: 1">{{st.n}}</div><div style="margin-top: 12px; font-size: 15px; color: var(--muted); line-height: 1.45">{{st.t}}</div></div>
+      </sc-for>
+    </div>
+  </section>
+
+  <div style="max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; gap: 64px; flex-wrap: wrap; align-items: flex-start">
+    <aside class="toc" aria-label="En este caso" style="flex: 1 1 220px; position: sticky; top: 24px; padding-top: 8px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em"><span>En este caso</span><span style="color: {{accent}}">{{progress}}%</span></div>
+      <ol style="margin: 16px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; border-left: 1px solid var(--line)">
+        <sc-for list="{{toc}}" as="t" hint-placeholder-count="7"><li><a href="{{t.href}}" style="{{t.style}}">{{t.label}}</a></li></sc-for>
+      </ol>
+    </aside>
+
+    <div style="flex: 999 1 640px; min-width: 0; padding-bottom: 96px">
+      <section id="resumen" style="padding-bottom: 64px">
+        <div style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em">En resumen</div>
+        <p style="margin: 16px 0 0; font-size: 22px; line-height: 1.5; letter-spacing: -0.01em">{{summary}}</p>
+        <dl style="margin: 36px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 24px 32px">
+          <sc-for list="{{meta}}" as="m" hint-placeholder-count="4"><div><dt style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em">{{m.k}}</dt><dd style="margin: 6px 0 0; font-size: 16px; line-height: 1.5">{{m.v}}</dd></div></sc-for>
+        </dl>
+      </section>
+
+      <sc-for list="{{sections}}" as="s" hint-placeholder-count="5">
+        <section id="{{s.id}}" style="padding: 64px 0; border-top: 1px solid var(--line)">
+          <div style="{{s.kStyle}}">{{s.kicker}}</div>
+          <sc-if value="{{s.hasSpot}}" hint-placeholder-val="{{false}}"><figure class="spot"><div class="spot-frame"><img class="plx" src="{{s.spotSrc}}" alt="{{s.spotCap}}" loading="lazy"></div><figcaption>{{s.spotCap}}</figcaption></figure></sc-if>
+          <h2 style="margin: 12px 0 0; font-size: 36px; letter-spacing: -0.025em; font-weight: 500; line-height: 1.15">{{s.title}}</h2>
+          <sc-for list="{{s.paras}}" as="p" hint-placeholder-count="1"><p style="margin: 20px 0 0; font-size: 18px; line-height: 1.7; color: var(--body)">{{p}}</p></sc-for>
+          <sc-if value="{{s.hasQuote}}" hint-placeholder-val="{{false}}"><blockquote style="margin: 28px 0 0; padding-left: 20px; border-left: 3px solid var(--ink); font-size: 26px; line-height: 1.3; letter-spacing: -0.02em">{{s.quote}}</blockquote></sc-if>
+          <sc-if value="{{s.hasWhy}}" hint-placeholder-val="{{false}}">
+            <div style="margin-top: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 24px 40px">
+              <div><div style="font-size: 14px; font-weight: 600">Por qué</div><p style="margin: 8px 0 0; font-size: 17px; line-height: 1.65; color: var(--body)">{{s.why}}</p></div>
+              <div><div style="font-size: 14px; font-weight: 600">Qué cambió</div><p style="margin: 8px 0 0; font-size: 17px; line-height: 1.65; color: var(--body)">{{s.what}}</p></div>
+            </div>
+          </sc-if>
+          <sc-if value="{{s.hasBullets}}" hint-placeholder-val="{{false}}">
+            <ul style="margin: 24px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line)">
+              <sc-for list="{{s.bullets}}" as="b" hint-placeholder-count="3"><li style="padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 17px; line-height: 1.5">{{b}}</li></sc-for>
+            </ul>
+          </sc-if>
+          <sc-if value="{{s.hasImgs}}" hint-placeholder-val="{{false}}">
+            <div style="margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px">
+              <sc-for list="{{s.imgs}}" as="im" hint-placeholder-count="1">
+                <figure class="fig" style="{{im.figStyle}}">
+                  <sc-if value="{{im.isImg}}" hint-placeholder-val="{{false}}"><img class="{{im.cls}}" src="{{im.src}}" alt="{{im.cap}}" loading="lazy" style="{{im.imgStyle}}"></sc-if><sc-if value="{{im.isVid}}" hint-placeholder-val="{{false}}"><video class="lv {{im.cls}}" src="{{im.vsrc}}" poster="{{im.poster}}" width="{{im.vw}}" height="{{im.vh}}" muted loop playsinline preload="none" role="img" aria-label="{{im.cap}}" style="{{im.imgStyle}}"></video></sc-if>
+                  <sc-if value="{{im.noSrc}}" hint-placeholder-val="{{true}}"><div role="img" aria-label="{{im.cap}}" style="aspect-ratio: 16 / 10; border-radius: 16px; background: var(--soft); display: flex; align-items: center; justify-content: center; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 12px; color: var(--muted); text-align: center; padding: 16px">{{im.file}}</div></sc-if>
+                  <figcaption style="margin-top: 10px; font-size: 14px; color: var(--muted); line-height: 1.5">{{im.cap}}</figcaption>
+                </figure>
+              </sc-for>
+            </div>
+          </sc-if>
+        </section>
+      </sc-for>
+    </div>
+  </div>
+
+  <section style="border-top: 1px solid var(--line); background: var(--surface)">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 88px 24px">
+      <div style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em">Más casos</div>
+      <div style="margin-top: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 16px">
+        <sc-for list="{{next}}" as="n" hint-placeholder-count="2">
+          <a href="{{n.href}}" class="card" style="display: flex; flex-direction: column; gap: 14px; padding: 28px; border: 1px solid var(--line); border-radius: 18px; background: var(--bg); color: var(--ink)">
+            <span style="display: flex; justify-content: space-between; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 12px; color: var(--muted)"><span>{{n.label}}</span><span>{{n.year}}</span></span>
+            <span style="font-size: 26px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.2">{{n.title}}</span>
+            <span style="font-size: 15px; color: var(--muted); line-height: 1.5">{{n.outcome}}</span>
+            <span style="font-size: 15px; font-weight: 500">Ver caso <span class="arw">→</span></span>
+          </a>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <footer style="background: var(--inverse); color: #F7F7F5">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 56px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap">
+      <span style="font-size: 22px; font-weight: 500; letter-spacing: -0.02em">¿Tu equipo está creciendo? Charlemos.</span>
+      <button class="btn" onClick="{{copyEmail}}" style="border: 1px solid #F7F7F5; background: transparent; color: #F7F7F5; padding: 14px 22px; border-radius: 999px; font-family: inherit; font-size: 15px">{{copyLabel}}</button>
+    </div>
+  </footer>
+</article>
+</template>
+<noscript><p style="font-family:system-ui;padding:24px">Este sitio necesita JavaScript para mostrarse.</p></noscript>
+<script src="js/preact.min.js"></script>
+<script src="js/dc-lite.js"></script>
+<script>
+
+class Component extends DCLogic {
+  caseData() {
+    return {
+      label: 'Caso 01 · Santander · Creación de sistemas · 2025–2026',
+      title: 'Tratar al sistema',
+      titleAccent: 'como un producto.',
+      subtitle: 'Cómo Flame pasó de librería global a producto local, con roadmap, métricas y un equipo dedicado que lo cuida.',
+      stats: [
+        { n: '57', t: 'componentes en las librerías de React y React Native' },
+        { n: '112+', t: 'variantes' },
+        { n: '100+', t: 'documentos con lineamientos, workflows y definiciones de uso' },
+        { n: '84%', t: 'de adopción en todos los canales digitales' }
+      ],
+      heroImg: '[ Recording_2025-12-06_at_23.22.05_2.gif ]',
+      heroSrc: 'assets/1806acf8de3fdcfe3747d80eb265559b.gif',
+      heroCap: 'La app de Santander construida con AR Flame: componentes y patrones del sistema local.',
+      summary: 'Flame Global es el ADN del diseño en Santander: define el lenguaje visual, los principios y la base sobre la cual cada país construye sus experiencias digitales. En Argentina el desafío no era adoptarlo, sino convertirlo en un producto vivo.',
+      meta: [
+        { k: 'Período', v: '2025–2026' },
+        { k: 'Rol', v: 'Local Design System Lead · UX Design Tech Lead' },
+        { k: 'Mi parte', v: 'Estrategia del sistema local, roadmap, medición, gobernanza y liderazgo del equipo' },
+        { k: 'Con quiénes', v: 'Equipo dedicado de UX, frontend, contenido y accesibilidad' }
+      ],
+      sections: [
+        { id: 'problema', kind: 'problem', toc: 'El problema', title: 'El sistema vivía solo en Figma',
+          paras: ['Adoptar un sistema global no garantizaba, por sí solo, consistencia, calidad ni impacto real en los productos.', 'Con el crecimiento de los canales digitales, los equipos y las tecnologías, comenzaron a aparecer síntomas conocidos:'],
+          bullets: ['Inconsistencias entre web y app.', 'Decisiones repetidas sobre navegación y patrones.', 'Dependencia excesiva de soporte UX.', 'Falta de visibilidad sobre qué tan adoptado estaba realmente el sistema.'],
+          quote: 'El problema no era Flame. El problema era pensar que un sistema vive solo en Figma.',
+          imgs: [{ file: '[ ilustración ]', src: 'assets/e0c033ca14513a25a8d44ed44a89e4c3.gif', center: true, maxW: '50%', cap: 'Un sistema vivo se construye todos los días.' }] },
+        { id: 'd1', kind: 'decision', toc: 'Sistema como producto', title: 'Tratar al sistema como un producto, no como una referencia',
+          why: 'Adoptar Flame Global era necesario, pero insuficiente. Había que convertirlo en un producto vivo, con reglas claras, soporte, medición y evolución constante.',
+          what: 'Flame dejó de ser un archivo en Figma. Pasó a ser un producto, con roadmap, métricas y un equipo que lo cuida.',
+          bullets: ['Documentar reglas de uso y criterios de calidad.', 'Construir librerías reales para diseño y desarrollo.', 'Alinear web y app bajo un mismo lenguaje.', 'Medir la adopción, no asumirla.'] },
+        { id: 'd2', kind: 'decision', toc: 'Librerías reales', title: 'Construir para que nadie tenga que repetir decisiones',
+          why: 'El valor no está en el número de componentes, sino en lo que evitan: decisiones repetidas, dependencia de UX y tiempos de construcción largos.',
+          what: 'Librerías en React y React Native, 57 componentes, más de 112 variantes, 80% de cobertura de lo necesario para experiencias completas y templates que pasaron de opcionales a aceleradores.',
+          bullets: ['Eliminar decisiones repetitivas: cómo navegar ya está resuelto.', 'Escalar calidad a equipos sin soporte UX.', 'Reducir tiempos de construcción.', 'Aumentar la consistencia entre productos y plataformas.'],
+          imgs: [{ file: '[ Recording_2025-10-24_at_10.19.35.gif ]', src: 'assets/b1184ab9ffd28cad769627dc4b40b7fb.gif', bare: true, cap: 'Template de layout desktop en Figma: se configura con propiedades, sin desarmar componentes.' }] },
+        { id: 'd3', kind: 'decision', toc: 'Medir adopción', title: 'Medir la adopción, no asumirla',
+          why: 'Sin datos, la conversación sobre el sistema era de opiniones y percepciones.',
+          what: 'Un script que permite a los equipos ver qué porcentaje de Flame usa cada experiencia, qué componentes se reutilizan y qué gaps existen. La adopción pasó a medirse sobre proyectos productivos reales en web y app, no sobre lo que cada equipo declaraba.',
+          paras: ['Medir cambió la conversación: de opiniones a datos, de percepciones a decisiones.'] },
+        { id: 'd4', kind: 'decision', toc: 'Cultura', title: 'Que el sistema sea de la organización, no de un equipo',
+          why: 'La adopción se construye, no se impone. Nada de esto hubiera sido posible sin una estructura clara.',
+          what: 'Un sistema de contribución activo y espacios donde el sistema se construye entre todos.',
+          bullets: ['Un equipo 100% dedicado: UX, frontend, contenido y accesibilidad.', 'Un sistema de contribución activo entre productos y sistema.', 'Canales abiertos de soporte, bugs, consultas y releases.', 'Espacios de co-creación como Open Space y Cross UX.', 'Formación continua a través de UX School.'] },
+        { id: 'impacto', kind: 'impact', toc: 'El impacto', title: 'Un sistema en el ADN de las herramientas y las decisiones',
+          paras: ['Hoy AR Flame es la base de consistencia visual e interactiva de todos los canales digitales del banco, con un 84% de adopción en proyectos productivos.', 'Lo más valioso no es lo que construimos, sino lo que hizo posible. Convertir un sistema global en un producto local sólido requirió diseño, desarrollo, métricas y, sobre todo, liderazgo.'] },
+        { id: 'aprendizajes', kind: 'learn', toc: 'Aprendizajes', title: 'Pensar sistemas como productos, y productos como acuerdos',
+          bullets: ['Un sistema de diseño no escala sin operación.', 'La adopción se construye, no se impone.', 'Medir es tan importante como diseñar.', 'La cultura es parte del sistema.'],
+          paras: ['Liderar un sistema de diseño es crear las condiciones para que otros puedan trabajar mejor, con más claridad, más autonomía y más impacto.'],
+          imgs: [{ file: '[ ilustración ]', src: 'assets/1f9b6ba60975523e1c513362c7a5dc5d.gif', center: true, cap: 'La adopción se construye entre todos.' }] }
+      ],
+      next: [
+        { label: '02 · Santander', year: '2020–2025', title: 'Medir lo que se produce, no lo que se declara', outcome: 'Un script sobre 511 proyectos React llevó la conversación de opiniones a datos.', href: 'metricas.html' },
+        { label: '03 · Banco Galicia', year: '2019–2020', title: 'Cada componente es un proyecto', outcome: 'Un design system desde cero: 67,95% de adopción en diseño en 4 meses.', href: 'galicia.html' }
+      ]
+    };
+  }
+  constructor(props) {
+    super(props);
+    let t = 'light';
+    try {
+      const s = this.lmRead();
+      if (s === 'dark' || s === 'light') t = s;
+      else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+    } catch (e) {}
+    this.state = { theme: t, progress: 0, active: 'resumen', copied: false };
+    this.onScroll = this.onScroll.bind(this);
+  }
+  componentDidMount() {
+    setTimeout(() => this.lmReveal(), 60); setTimeout(() => this.lmMedia(), 0); this.lmSync(); window.addEventListener('scroll', this.onScroll, { passive: true }); this.onScroll(); }
+  componentWillUnmount() { window.removeEventListener('scroll', this.onScroll); }
+  onScroll() {
+    this.lmParallax();
+    const el = document.scrollingElement || document.documentElement;
+    const max = el.scrollHeight - el.clientHeight;
+    const progress = max > 0 ? Math.round((el.scrollTop / max) * 100) : 0;
+    const ids = ['resumen'].concat(this.caseData().sections.map((s) => s.id));
+    let active = 'resumen';
+    for (let i = 0; i < ids.length; i++) {
+      const s = document.getElementById(ids[i]);
+      if (s && s.getBoundingClientRect().top < 200) active = ids[i];
+    }
+    if (progress !== this.state.progress || active !== this.state.active) this.setState({ progress: progress, active: active });
+  }
+  lmRead() {
+    let v = null;
+    try { v = window.localStorage.getItem('lm-theme'); } catch (e) {}
+    if (v !== 'dark' && v !== 'light') { try { v = window.sessionStorage.getItem('lm-theme'); } catch (e) {} }
+    return (v === 'dark' || v === 'light') ? v : null;
+  }
+  lmSave(v) {
+    try { window.localStorage.setItem('lm-theme', v); } catch (e) {}
+    try { window.sessionStorage.setItem('lm-theme', v); } catch (e) {}
+    try { if (!this.lmBC && 'BroadcastChannel' in window) this.lmBC = new BroadcastChannel('lm-theme'); if (this.lmBC) this.lmBC.postMessage(v); } catch (e) {}
+  }
+  lmSync() {
+    // Mantiene el mismo modo en todas las páginas abiertas y al navegar entre ellas.
+    const apply = (v) => { if ((v === 'dark' || v === 'light') && v !== this.state.theme) this.setState({ theme: v }); };
+    window.addEventListener('storage', (e) => { if (e.key === 'lm-theme') apply(e.newValue); });
+    try { if (!this.lmBC && 'BroadcastChannel' in window) this.lmBC = new BroadcastChannel('lm-theme'); if (this.lmBC) this.lmBC.onmessage = (e) => apply(e.data); } catch (e) {}
+    const recheck = () => apply(this.lmRead());
+    window.addEventListener('focus', recheck);
+    window.addEventListener('pageshow', recheck);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) recheck(); });
+    this.lmPoll = setInterval(recheck, 1500);
+  }
+  lmParallax() {
+    // Parallax suave dentro de los marcos (ref. fcinq.com): la imagen se desplaza menos que la página.
+    try {
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const vh = window.innerHeight || 800;
+      const mobile = window.innerWidth < 900;
+      document.querySelectorAll('.sc-phone img, .sc-phone video').forEach((el) => {
+        if (mobile) { el.style.transform = ''; return; }
+        const r = el.getBoundingClientRect();
+        if (r.bottom < -100 || r.top > vh + 100) return;
+        const p = ((r.top + r.height / 2) - vh / 2) / vh;
+        el.style.transform = 'translateY(' + (p * 40).toFixed(1) + 'px) scale(' + (1 - Math.min(0.04, Math.abs(p) * 0.04)).toFixed(3) + ')';
+      });
+      document.querySelectorAll('.img-free').forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.bottom < -100 || r.top > vh + 100) return;
+        const p = ((r.top + r.height / 2) - vh / 2) / vh;
+        el.style.transform = 'translateY(' + (p * 48).toFixed(1) + 'px)';
+      });
+      document.querySelectorAll('.plx').forEach((el) => {
+        const r = el.parentElement.getBoundingClientRect();
+        if (r.bottom < -100 || r.top > vh + 100) return;
+        const p = ((r.top + r.height / 2) - vh / 2) / vh;
+        el.style.transform = 'translateY(' + (p * -28).toFixed(1) + 'px) scale(1.04)';
+      });
+    } catch (e) {}
+  }
+  lmMedia() {
+    const D = {"1806acf8de3fdcfe3747d80eb265559b": [817, 1836], "1f9b6ba60975523e1c513362c7a5dc5d": [760, 701], "b1184ab9ffd28cad769627dc4b40b7fb": [1431, 683], "e0c033ca14513a25a8d44ed44a89e4c3": [840, 827]};
+    const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('img').forEach((img, i) => {
+      const m = (img.getAttribute('src') || '').match(/_blob\/([0-9a-f]+)/);
+      if (m && D[m[1]] && !img.hasAttribute('width')) { img.setAttribute('width', D[m[1]][0]); img.setAttribute('height', D[m[1]][1]); }
+      img.decoding = 'async';
+      if (img.classList.contains('hero-img')) return;
+      if (!img.complete) {
+        const p = img.parentElement; img.classList.add('ld'); if (p) p.classList.add('ldw');
+        const done = () => { img.classList.remove('ld'); if (p) p.classList.remove('ldw'); };
+        img.addEventListener('load', done, { once: true }); img.addEventListener('error', done, { once: true });
+      }
+    });
+    const vids = document.querySelectorAll('video.lv');
+    vids.forEach((v) => { v.muted = true; v.defaultMuted = true; v.playsInline = true; });
+    if (still || !('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      const v = e.target;
+      if (e.isIntersecting) { if (v.preload !== 'auto') v.preload = 'auto'; const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); }
+      else v.pause();
+    }), { rootMargin: '200px 0px' });
+    vids.forEach((v) => io.observe(v));
+    this._lmIO = io;
+  }
+  lmReveal() {
+    // Marca los elementos de contenido y los hace aparecer escalonados al entrar en pantalla.
+    try {
+      if (!('IntersectionObserver' in window)) return;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const root = document.querySelector('[data-theme]');
+      if (!root) return;
+      const sel = 'h1, h2, h3, p, blockquote, figure, dl, ol, ul, [role="img"], .card, .work, .idx, .pr, .row, .btn, .stat-cell';
+      const skip = 'header, nav, .toc, .case-sec, .marquee-wrap, .rise, .rise2, .rise3, .cursor, .slider, [aria-hidden="true"]';
+      const els = [];
+      root.querySelectorAll(sel).forEach((el) => {
+        if (el.closest(skip) || el.closest('[data-rv]')) return;
+        const kind = (el.matches('[role="img"], figure') ? 'img' : (el.matches('.card, .work, .stat-cell') ? 'card' : 'txt'));
+        el.setAttribute('data-rv', kind);
+        els.push(el);
+      });
+      this.rvIO = new IntersectionObserver((entries) => {
+        let i = 0;
+        entries.forEach((en) => {
+          if (!en.isIntersecting) return;
+          en.target.style.setProperty('--rvd', Math.min(i * 90, 450) + 'ms');
+          en.target.setAttribute('data-in', '1');
+          this.rvIO.unobserve(en.target);
+          i += 1;
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+      els.forEach((el) => this.rvIO.observe(el));
+    } catch (e) {}
+  }
+  renderVals() {
+    const VIDS = {
+      'assets/e0c033ca14513a25a8d44ed44a89e4c3.gif': ['assets/aed3335ef23d38204bbcd7ec4634743b.mp4', 'assets/9c4ff157d17d067e26fce07f544afd2d.webp', 840, 826],
+      'assets/b1184ab9ffd28cad769627dc4b40b7fb.gif': ['assets/adda3a428e1fa650fbf83c52515f12a0.mp4', 'assets/aff50859b0064831dbbddd2decf8a14a.webp', 1430, 682],
+      'assets/1f9b6ba60975523e1c513362c7a5dc5d.gif': ['assets/462007b7df92afad16cb27f661967347.mp4', 'assets/32b199c4f1009721171593ff8813e6ee.webp', 760, 700]
+    };
+    const D = this.caseData();
+    const dark = this.state.theme === 'dark';
+    const lighter = { '#3434D9': '#9595FF', '#0F6E56': '#45C9A0', '#C2410C': '#F2915E', '#111111': '#F2F2EE' };
+    const base = this.props.accent ?? '#3434D9';
+    const accent = dark ? (lighter[base] || base) : base;
+    const kColors = { problem: dark ? '#F2915E' : '#A1460C', decision: accent, impact: dark ? '#45C9A0' : '#1F7A4D', learn: dark ? '#A3A39D' : '#5C5C58', context: dark ? '#A3A39D' : '#5C5C58' };
+    let dn = 0;
+    const sections = D.sections.map((s) => {
+      if (s.kind === 'decision') dn += 1;
+      const kicker = s.kind === 'problem' ? 'El problema' : s.kind === 'decision' ? 'Decisión ' + String(dn).padStart(2, '0') : s.kind === 'impact' ? 'El impacto' : s.kind === 'learn' ? 'Lo que me llevo' : (s.kicker || 'Contexto');
+      return Object.assign({ paras: [], bullets: [], imgs: [] }, s, {
+        imgs: (s.imgs || []).map((im) => Object.assign({}, im, { isImg: !!im.src && !VIDS[im.src], isVid: !!VIDS[im.src], vsrc: VIDS[im.src] ? VIDS[im.src][0] : '', poster: VIDS[im.src] ? VIDS[im.src][1] : '', vw: VIDS[im.src] ? VIDS[im.src][2] : '', vh: VIDS[im.src] ? VIDS[im.src][3] : '', hasSrc: !!im.src, noSrc: !im.src, cls: im.bare ? 'img-free' : '', figStyle: 'margin: 0' + (im.center ? '; text-align: center; width: 100%; max-width: ' + (im.maxW || '440px') + '; justify-self: center' : ''), imgStyle: 'width: 100%; height: auto; display: block; ' + (im.bare ? 'border-radius: 12px; box-shadow: 0 40px 90px rgba(17,17,17,.14), 0 0 0 1px var(--line)' : 'border-radius: 16px; border: 1px solid var(--line)') })),
+        hasSpot: !!(s.spot && s.spot.src), spotSrc: s.spot ? s.spot.src : '', spotCap: s.spot ? s.spot.cap : '',
+        kicker: kicker,
+        kStyle: 'font-family: Helvetica Neue, Helvetica, Arial, sans-serif; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: ' + kColors[s.kind],
+        hasQuote: !!s.quote, hasWhy: !!s.why, hasBullets: !!(s.bullets && s.bullets.length), hasImgs: !!(s.imgs && s.imgs.length)
+      });
+    });
+    const items = [{ id: 'resumen', toc: 'Resumen' }].concat(D.sections);
+    const toc = items.map((it) => {
+      const on = it.id === this.state.active;
+      return { href: '#' + it.id, label: it.toc, style: 'display: block; padding: 6px 0 6px 14px; margin-left: -1px; font-size: 14px; border-left: 2px solid ' + (on ? accent : 'transparent') + '; color: ' + (on ? (dark ? '#F2F2EE' : '#111111') : (dark ? '#A3A39D' : '#5C5C58')) + '; font-weight: ' + (on ? '500' : '400') };
+    });
+    return Object.assign({}, D, {
+      heroHasSrc: !!D.heroSrc, heroNoSrc: !D.heroSrc,
+      sections: sections, toc: toc, accent: accent, progress: this.state.progress,
+      barStyle: 'height: 3px; width: ' + this.state.progress + '%; background: ' + accent,
+      theme: this.state.theme, isDark: dark, isLight: !dark,
+      themeLabel: dark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro',
+      toggleTheme: () => { const n = dark ? 'light' : 'dark'; this.lmSave(n); this.setState({ theme: n }); },
+      copyLabel: this.state.copied ? '✓ Mail copiado' : 'Copiar mail',
+      copyEmail: () => { try { navigator.clipboard.writeText('marcos.leandro.abel@gmail.com'); } catch (e) {} this.setState({ copied: true }); setTimeout(() => this.setState({ copied: false }), 2000); }
+    });
+  }
+}
+
+dcBoot(Component, {"accent": "#3434D9"});
+</script>
+</body>
+</html>
