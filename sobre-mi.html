@@ -22,7 +22,7 @@ body:has([data-theme="dark"]){background:#0E0E0D}
 body{margin:0;background:#F7F7F5}
 a{color: var(--ink)}a:hover{color:#3434D9}
 .lnk{text-decoration:none;background-image:linear-gradient(currentColor,currentColor);background-size:0% 1px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .3s ease}
-.lnk:hover{background-size:100% 1px}
+.lnk:hover,.lnk[aria-current="true"],.lnk[aria-current="page"]{background-size:100% 1px}
 .job{transition:background-color .25s ease,padding .25s ease}
 .job:hover{background-color: var(--soft);padding-left:16px !important;padding-right:16px !important}
 .btn{transition:transform .2s ease,background-color .2s,color .2s}
@@ -95,7 +95,7 @@ video.lv{display:block;background:transparent}
         <div class="navlinks" style="display: flex; align-items: center; gap: 26px; flex-wrap: wrap; font-size: 15px">
         <a href="index.html#trabajo" class="lnk">Aprendizajes</a>
         <a href="index.html#como-trabajo" class="lnk">Cómo trabajo</a>
-        <a href="sobre-mi.html" class="lnk" aria-current="page" style="color: {{accent}}">Sobre mí</a>
+        <a href="sobre-mi.html" class="lnk" aria-current="page">Sobre mí</a>
         
         <button class="theme-btn" onClick="{{toggleTheme}}" aria-label="{{themeLabel}}" title="{{themeLabel}}" style="width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line2); background: transparent; color: var(--ink); display: flex; align-items: center; justify-content: center; padding: 0">
           <sc-if value="{{isDark}}" hint-placeholder-val="{{false}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></sc-if>
